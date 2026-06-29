@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+
+# Ansible
+*.retry
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# Environment
+.env
+
+# Terraform
+.terraform/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Grafana data
+grafana-storage/
+
+# Docker volumes
+volumes/
+
+# Secrets
+*.pem
+*.key
+*.crt
+
+# Ansible Vault
+*.vault

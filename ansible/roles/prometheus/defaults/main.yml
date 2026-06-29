@@ -1,0 +1,5 @@
+---
+prometheus_scrape_interval: 15s
+
+global:
+  scrape_interval: {{ prometheus_scrape_interval }}

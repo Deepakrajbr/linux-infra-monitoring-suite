@@ -1,0 +1,15 @@
+global:
+  resolve_timeout: 5m
+
+route:
+  receiver: email-alert
+
+receivers:
+  - name: email-alert
+    email_configs:
+      - to: "{{ smtp_to }}"
+        from: "{{ smtp_from }}"
+        smarthost: "{{ smtp_host }}"
+        auth_username: "{{ smtp_username }}"
+        auth_password: "{{ smtp_password }}"
+        require_tls: true

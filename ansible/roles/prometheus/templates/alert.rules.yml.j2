@@ -1,0 +1,39 @@
+groups:
+  - name: node_alerts
+    rules:
+
+      - alert: NodeDown
+        expr: up == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Node Down"
+          description: "{% raw %}{{ $labels.instance }}{% endraw %} is unreachable."
+
+      - alert: HighCPU
+        expr: 100 - (avg by(instance)(rate(node_cpu_seconds_total{mode="idle"}[2m])) * 100) > 80
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High CPU Usage"
+          description: "{% raw %}{{ $labels.instance }}{% endraw %} CPU usage is above 80%."
+
+      - alert: LowDiskSpace
+        expr: (node_filesystem_avail_bytes{fstype!="tmpfs"} * 100 / node_filesystem_size_bytes{fstype!="tmpfs"}) < 20
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Low Disk Space"
+          description: "{% raw %}{{ $labels.instance }}{% endraw %} has less than 20% disk space remaining."
+
+      - alert: HighMemoryUsage
+        expr: (1 - (node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)) * 100 > 80
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High Memory Usage"
+          description: "{% raw %}{{ $labels.instance }}{% endraw %} memory usage is above 80%."

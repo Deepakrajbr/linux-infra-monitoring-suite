@@ -1,0 +1,53 @@
+services:
+
+  prometheus:
+    image: {{ prometheus_image }}
+    container_name: prometheus
+
+    ports:
+      - "{{ prometheus_port }}:9090"
+
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./prometheus/rules:/etc/prometheus/rules
+
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+
+    restart: unless-stopped
+
+  grafana:
+    image: {{ grafana_image }}
+    container_name: grafana
+
+    ports:
+      - "{{ grafana_port }}:3000"
+
+    environment:
+      GF_SECURITY_ADMIN_USER: "{{ grafana_admin_user }}"
+      GF_SECURITY_ADMIN_PASSWORD: "{{ grafana_admin_password }}"
+
+    volumes:
+      - grafana-storage:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning
+      - ./grafana/dashboards:/var/lib/grafana/dashboards
+
+    restart: unless-stopped
+
+  alertmanager:
+    image: {{ alertmanager_image }}
+    container_name: alertmanager
+
+    ports:
+      - "{{ alertmanager_port }}:9093"
+
+    volumes:
+      - ./alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml
+
+    command:
+      - "--config.file=/etc/alertmanager/alertmanager.yml"
+
+    restart: unless-stopped
+
+volumes:
+  grafana-storage:

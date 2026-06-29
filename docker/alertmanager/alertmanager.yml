@@ -1,0 +1,20 @@
+global:
+  resolve_timeout: 5m
+
+route:
+  receiver: "email-alert"
+
+receivers:
+  - name: "email-alert"
+
+    email_configs:
+      - to: "YOUR_EMAIL@gmail.com"
+        from: "YOUR_EMAIL@gmail.com"
+
+        smarthost: "smtp.gmail.com:587"
+
+        auth_username: "YOUR_EMAIL@gmail.com"
+
+        auth_password: "YOUR_APP_PASSWORD"
+
+        require_tls: true

@@ -1,0 +1,11 @@
+---
+- name: Create Alertmanager directory
+  file:
+    path: "{{ monitoring_root }}/alertmanager"
+    state: directory
+    mode: "0755"
+
+- name: Generate Alertmanager configuration
+  template:
+    src: alertmanager.yml.j2
+    dest: "{{ monitoring_root }}/alertmanager/alertmanager.yml"

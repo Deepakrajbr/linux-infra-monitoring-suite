@@ -1,0 +1,18 @@
+---
+- name: Configure Monitoring Server
+  hosts: monitor
+  become: yes
+
+  roles:
+    - docker
+    - prometheus
+    - grafana
+    - alertmanager
+    - monitor_stack
+
+- name: Configure Application Servers
+  hosts: app_servers
+  become: yes
+
+  roles:
+    - node_exporter

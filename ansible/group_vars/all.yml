@@ -1,0 +1,20 @@
+monitoring_root: /opt/monitoring
+
+grafana_admin_user: admin
+grafana_admin_password: admin123
+
+smtp_to: your-email@gmail.com
+smtp_from: your-email@gmail.com
+
+smtp_host: smtp.gmail.com:587
+
+smtp_username: your-email@gmail.com
+smtp_password: CHANGE_ME
+
+prometheus_image: prom/prometheus:latest
+grafana_image: grafana/grafana:latest
+alertmanager_image: prom/alertmanager:latest
+
+grafana_port: 3000
+prometheus_port: 9090
+alertmanager_port: 9093

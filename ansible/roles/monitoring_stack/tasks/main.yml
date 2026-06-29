@@ -1,0 +1,44 @@
+---
+- name: Create monitoring root directory
+  file:
+    path: "{{ monitoring_root }}"
+    state: directory
+    owner: ubuntu
+    group: ubuntu
+    mode: '0755'
+
+- name: Create Prometheus directory
+  file:
+    path: "{{ monitoring_root }}/prometheus"
+    state: directory
+
+- name: Create Prometheus rules directory
+  file:
+    path: "{{ monitoring_root }}/prometheus/rules"
+    state: directory
+
+- name: Create Alertmanager directory
+  file:
+    path: "{{ monitoring_root }}/alertmanager"
+    state: directory
+
+- name: Create Grafana provisioning directories
+  file:
+    path: "{{ item }}"
+    state: directory
+  loop:
+    - "{{ monitoring_root }}/grafana"
+    - "{{ monitoring_root }}/grafana/provisioning"
+    - "{{ monitoring_root }}/grafana/provisioning/datasources"
+    - "{{ monitoring_root }}/grafana/provisioning/dashboards"
+    - "{{ monitoring_root }}/grafana/dashboards"
+
+- name: Deploy docker-compose.yml
+  template:
+    src: docker-compose.yml.j2
+    dest: "{{ monitoring_root }}/docker-compose.yml"
+
+- name: Start Monitoring Stack
+  community.docker.docker_compose_v2:
+    project_src: "{{ monitoring_root }}"
+    state: present
